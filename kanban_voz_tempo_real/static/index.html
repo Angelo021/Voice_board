@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kanban por voz</title><link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header><div><h1>Kanban por voz</h1><p>Atualização em tempo real • comandos em português</p></div><span id="conexao">Conectando...</span></header>
+  <main>
+    <section class="comandos">
+      <form id="form-tarefa"><input id="nova-tarefa" maxlength="160" placeholder="Nova tarefa" required><button>Adicionar</button></form>
+      <button id="botao-voz" class="voz">🎙️ Falar comando</button>
+      <p id="status" aria-live="polite">Exemplos: “adicionar revisar proposta”, “mover revisar proposta para andamento”, “concluir revisar proposta”, “remover revisar proposta”.</p>
+    </section>
+    <section class="quadro">
+      <div class="coluna"><h2>📋 A fazer <span id="contador-a_fazer"></span></h2><div id="a_fazer" class="cartoes" data-coluna="a_fazer"></div></div>
+      <div class="coluna"><h2>⚡ Em andamento <span id="contador-andamento"></span></h2><div id="andamento" class="cartoes" data-coluna="andamento"></div></div>
+      <div class="coluna"><h2>✅ Concluído <span id="contador-concluido"></span></h2><div id="concluido" class="cartoes" data-coluna="concluido"></div></div>
+    </section>
+  </main>
+  <template id="modelo-cartao"><article class="cartao" draggable="true"><span class="titulo"></span><div><button class="anterior" title="Mover para a coluna anterior">←</button><button class="proxima" title="Mover para a próxima coluna">→</button><button class="excluir" title="Excluir tarefa">×</button></div></article></template>
+  <script src="/static/app.js"></script>
+</body>
+</html>
